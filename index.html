@@ -1,0 +1,58 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relógio Mundial</title><meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="css/styles.css"><script src="js/app.js" defer></script></head>
+<body><header><h1>🕐 Relógio Mundial</h1><span>v<span data-app-version>1.0.0</span> · <span id="net-status">online</span></span></header>
+<main>
+<section class="card" style="text-align:center"><div id="local-clock" style="font-size:56px;font-weight:800">--:--:--</div><p id="local-date" class="muted"></p><p class="muted small" id="local-zone"></p></section>
+<nav class="row" id="tabs">
+<button class="btn btn-primary" data-tab="mundo">🌍 Mundo</button>
+<button class="btn" data-tab="cronometro">⏱️ Cronômetro</button>
+<button class="btn" data-tab="alarme">⏰ Alarme</button>
+<button class="btn" data-tab="timer">⏳ Timer</button>
+</nav>
+
+<section id="tab-mundo">
+<div class="card"><h2>⭐ Favoritos</h2><ul id="fav-list"></ul></div>
+<div class="card"><h2>Buscar país ou cidade</h2>
+<input id="city-search" type="search" placeholder="Ex.: Portugal, Japão, Nova York...">
+<ul id="city-list"></ul></div>
+</section>
+
+<section id="tab-cronometro" hidden>
+<div class="card" style="text-align:center"><h2>Cronômetro</h2>
+<div id="sw-display" style="font-size:52px;font-weight:800">00:00.00</div>
+<button id="sw-start" class="btn btn-primary">Iniciar</button>
+<button id="sw-lap" class="btn">Marcar volta</button>
+<button id="sw-reset" class="btn">Zerar</button>
+<ul id="sw-laps" style="text-align:left"></ul></div>
+</section>
+
+<section id="tab-alarme" hidden>
+<div class="card"><h2 id="alarm-form-title">Novo alarme</h2>
+<form id="alarm-form">
+<label>Horário<input id="alarm-time" type="time" required></label>
+<label>Nome<input id="alarm-label" placeholder="Ex.: Acordar, Treino, Remédio"></label>
+<label>Dias</label>
+<div id="alarm-days" class="row" style="flex-wrap:wrap"></div>
+<button id="alarm-submit" class="btn btn-primary">Salvar alarme</button>
+<button id="alarm-cancel-edit" type="button" class="btn" hidden>Cancelar edição</button>
+</form>
+<p class="muted small">O alarme toca com o aplicativo aberto. Deixe o app aberto na tela ou em segundo plano recente para ele tocar.</p>
+<ul id="alarm-list"></ul></div>
+</section>
+
+<section id="tab-timer" hidden>
+<div class="card" style="text-align:center"><h2>Temporizador</h2>
+<div id="timer-display" style="font-size:52px;font-weight:800">05:00</div>
+<div class="row"><button class="btn" data-preset="1">1 min</button><button class="btn" data-preset="5">5 min</button><button class="btn" data-preset="10">10 min</button><button class="btn" data-preset="25">25 min</button></div>
+<label>Minutos<input id="timer-minutes" type="number" min="0" max="999" value="5"></label>
+<label>Segundos<input id="timer-seconds" type="number" min="0" max="59" value="0"></label>
+<button id="timer-start" class="btn btn-primary">Iniciar</button>
+<button id="timer-reset" class="btn">Zerar</button></div>
+</section>
+
+<p class="muted small"><a href="privacidade.html">Privacidade</a></p>
+</main>
+<div id="alarm-ring" hidden style="position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:50">
+<div class="card" style="text-align:center;min-width:280px"><div style="font-size:64px">⏰</div><h2 id="ring-label">Alarme</h2><p id="ring-time"></p>
+<button id="ring-stop" class="btn btn-primary">Parar</button>
+<button id="ring-snooze" class="btn">Soneca 5 minutos</button></div></div>
+<div id="toast" hidden></div></body></html>

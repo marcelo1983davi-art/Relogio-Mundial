@@ -1,0 +1,5 @@
+## 1.0.0 — 2026-12-25
+- Etapa 2: publicado no GitHub Pages, sem conta e sem banco de dados.
+
+## 0.1.0 — 2026-12-25
+- Etapa 1 local: relógio mundial com busca de países/cidades e favoritos, cronômetro com voltas, alarme com dias da semana e edição, temporizador. Sem conta; dados no aparelho.
