@@ -1,3 +1,6 @@
+## 1.0.1 — 2026-12-25
+- Corrige a tela do alarme aparecendo ao abrir o aplicativo.
+
 ## 1.0.0 — 2026-12-25
 - Etapa 2: publicado no GitHub Pages, sem conta e sem banco de dados.
 
