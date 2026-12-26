@@ -1,13 +1,9 @@
 package io.github.marcelo1983daviart.relogiomundial
 
-import android.app.NotificationChannel
-import android.app.NotificationManager
-import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Build
-import androidx.core.app.NotificationCompat
 
 class AlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
@@ -20,40 +16,25 @@ class AlarmReceiver : BroadcastReceiver() {
             AlarmScheduler.schedule(context, alarm)
         }
 
-        val ringIntent = Intent(context, RingActivity::class.java).apply {
+        val serviceIntent = Intent(context, AlarmService::class.java).apply {
             putExtra("label", label)
-            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
-        }
-        val fullScreen = PendingIntent.getActivity(
-            context, (alarmId % 1_000_000L).toInt() + 5000, ringIntent,
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
-
-        val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            manager.createNotificationChannel(
-                NotificationChannel("alarmes", "Alarmes", NotificationManager.IMPORTANCE_HIGH)
-            )
-        }
-        val notification = NotificationCompat.Builder(context, "alarmes")
-            .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-            .setContentTitle(if (label.isBlank()) "Alarme" else label)
-            .setContentText("Relógio Mundial")
-            .setCategory(NotificationCompat.CATEGORY_ALARM)
-            .setPriority(NotificationCompat.PRIORITY_MAX)
-            .setFullScreenIntent(fullScreen, true)
-            .setContentIntent(fullScreen)
-            .setAutoCancel(true)
-            .build()
-        try {
-            manager.notify((alarmId % 1_000_000L).toInt() + 5000, notification)
-        } catch (e: SecurityException) {
-            // Sem permissão de notificação: tenta abrir a tela direto.
         }
         try {
-            context.startActivity(ringIntent)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                context.startForegroundService(serviceIntent)
+            } else {
+                context.startService(serviceIntent)
+            }
         } catch (e: Exception) {
-            // A notificação em tela cheia assume.
+            // Último recurso: abrir a tela do alarme.
+            try {
+                context.startActivity(
+                    Intent(context, RingActivity::class.java).apply {
+                        putExtra("label", label)
+                        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                    }
+                )
+            } catch (e2: Exception) {}
         }
     }
 }

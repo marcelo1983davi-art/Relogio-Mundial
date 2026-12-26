@@ -1,3 +1,6 @@
+## 1.2.1 — 2026-12-25
+- Correção do alarme nativo: serviço em primeiro plano toca som e vibra mesmo com o aplicativo fechado e a tela apagada.
+
 ## 1.2.0 — 2026-12-25
 - Aplicativo Android nativo: o alarme toca mesmo com o aplicativo fechado, com som, vibração, tela de alarme e soneca.
 

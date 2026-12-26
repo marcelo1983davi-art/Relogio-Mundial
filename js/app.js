@@ -1,5 +1,5 @@
-/* Relógio Mundial v1.2.0 — Etapa 1 local. Sem conta: favoritos e alarmes ficam no celular. */
-const APP_VERSION="1.2.0";
+/* Relógio Mundial v1.2.1 — Etapa 1 local. Sem conta: favoritos e alarmes ficam no celular. */
+const APP_VERSION="1.2.1";
 const $=s=>document.querySelector(s);
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,3500)}
 

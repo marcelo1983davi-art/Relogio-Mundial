@@ -56,12 +56,13 @@ class RingActivity : Activity() {
         })
         layout.addView(Button(this).apply {
             text = "Parar"; textSize = 20f
-            setOnClickListener { stopRinging(); finish() }
+            setOnClickListener { stopService(android.content.Intent(this@RingActivity, AlarmService::class.java)); stopRinging(); finish() }
         })
         layout.addView(Button(this).apply {
             text = "Soneca 5 minutos"; textSize = 18f
             setOnClickListener {
                 AlarmScheduler.scheduleSnooze(this@RingActivity, label)
+                stopService(android.content.Intent(this@RingActivity, AlarmService::class.java))
                 stopRinging(); finish()
             }
         })
