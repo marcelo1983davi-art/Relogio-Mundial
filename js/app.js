@@ -1,5 +1,5 @@
-/* Relógio Mundial v1.1.0 — Etapa 1 local. Sem conta: favoritos e alarmes ficam no celular. */
-const APP_VERSION="1.1.0";
+/* Relógio Mundial v1.2.0 — Etapa 1 local. Sem conta: favoritos e alarmes ficam no celular. */
+const APP_VERSION="1.2.0";
 const $=s=>document.querySelector(s);
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,3500)}
 
@@ -104,7 +104,8 @@ function timerToggle(){
 const DAY_NAMES=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 let alarms=JSON.parse(localStorage.getItem("relogio-alarms")||"[]");
 let editingAlarmId=null,lastRungKey="",snoozeUntil=0,snoozeLabel="";
-const saveAlarms=()=>localStorage.setItem("relogio-alarms",JSON.stringify(alarms));
+const saveAlarms=()=>{localStorage.setItem("relogio-alarms",JSON.stringify(alarms));
+ if(window.AlarmBridge&&AlarmBridge.syncAlarms){try{AlarmBridge.syncAlarms(JSON.stringify(alarms))}catch{}}};
 function renderAlarmDays(selected=[]){
  $("#alarm-days").innerHTML=DAY_NAMES.map((d,i)=>`<label style="display:inline-block;margin:4px"><input type="checkbox" data-day="${i}" ${selected.includes(i)?"checked":""} style="width:auto"> ${d}</label>`).join("");
 }
@@ -163,7 +164,7 @@ function bind(){
   const days=[...document.querySelectorAll("[data-day]:checked")].map(x=>+x.dataset.day);
   const row={time:$("#alarm-time").value,label:$("#alarm-label").value.trim(),days,enabled:true};
   if(editingAlarmId){const a=alarms.find(x=>String(x.id)===String(editingAlarmId));Object.assign(a,row);toast("Alarme corrigido.");}
-  else{alarms.push({id:Date.now(),...row});toast("Alarme salvo. Deixe o app aberto para tocar.");}
+  else{alarms.push({id:Date.now(),...row});toast(window.AlarmBridge?"Alarme salvo. Toca mesmo com o app fechado.":"Alarme salvo. Deixe o app aberto para tocar.");}
   saveAlarms();cancelEditAlarm();renderAlarms();});
  $("#alarm-cancel-edit").addEventListener("click",cancelEditAlarm);
  $("#ring-stop").addEventListener("click",()=>{$("#alarm-ring").hidden=true;ringStop();});

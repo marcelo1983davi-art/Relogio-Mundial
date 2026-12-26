@@ -1,3 +1,6 @@
+## 1.2.0 — 2026-12-25
+- Aplicativo Android nativo: o alarme toca mesmo com o aplicativo fechado, com som, vibração, tela de alarme e soneca.
+
 ## 1.1.0 — 2026-12-25
 - Etapa 3: instalável na tela inicial, ícone próprio e offline.
 
