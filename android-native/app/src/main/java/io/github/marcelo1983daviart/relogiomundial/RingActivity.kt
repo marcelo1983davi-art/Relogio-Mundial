@@ -54,6 +54,34 @@ class RingActivity : Activity() {
             text = timeText; textSize = 24f; gravity = Gravity.CENTER
             setTextColor(0xFF94A3B8.toInt())
         })
+        layout.addView(TextView(this).apply {
+            text = "Arraste para cima para desativar"
+            textSize = 16f; gravity = Gravity.CENTER
+            setTextColor(0xFF94A3B8.toInt())
+            setPadding(0, 24, 0, 24)
+        })
+        var downY = 0f
+        layout.setOnTouchListener { view, event ->
+            when (event.action) {
+                android.view.MotionEvent.ACTION_DOWN -> { downY = event.rawY; true }
+                android.view.MotionEvent.ACTION_MOVE -> {
+                    val dy = event.rawY - downY
+                    if (dy < 0) view.translationY = dy
+                    true
+                }
+                android.view.MotionEvent.ACTION_UP, android.view.MotionEvent.ACTION_CANCEL -> {
+                    val dy = event.rawY - downY
+                    if (dy < -250f) {
+                        stopService(android.content.Intent(this@RingActivity, AlarmService::class.java))
+                        stopRinging(); finish()
+                    } else {
+                        view.animate().translationY(0f).setDuration(200).start()
+                    }
+                    true
+                }
+                else -> false
+            }
+        }
         layout.addView(Button(this).apply {
             text = "Parar"; textSize = 20f
             setOnClickListener { stopService(android.content.Intent(this@RingActivity, AlarmService::class.java)); stopRinging(); finish() }

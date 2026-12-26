@@ -30,6 +30,9 @@ class MainActivity : Activity() {
         fun isNative(): Boolean = true
 
         @JavascriptInterface
+        fun nativeAlarms(): String = AlarmStore.toJson(AlarmStore.load(this@MainActivity))
+
+        @JavascriptInterface
         fun pickRingtone() {
             runOnUiThread {
                 val intent = Intent(android.media.RingtoneManager.ACTION_RINGTONE_PICKER).apply {

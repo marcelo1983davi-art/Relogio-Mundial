@@ -15,6 +15,13 @@ class AlarmReceiver : BroadcastReceiver() {
         if (alarm != null && alarm.enabled && alarm.days.isNotEmpty()) {
             AlarmScheduler.schedule(context, alarm)
         }
+        if (alarm != null && alarm.days.isEmpty()) {
+            // Alarme de uma vez só: desliga de vez ao tocar.
+            val updated = AlarmStore.load(context).map {
+                if (it.id == alarm.id) it.copy(enabled = false) else it
+            }
+            AlarmStore.save(context, AlarmStore.toJson(updated))
+        }
 
         val serviceIntent = Intent(context, AlarmService::class.java).apply {
             putExtra("label", label)

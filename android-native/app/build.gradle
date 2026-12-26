@@ -11,8 +11,8 @@ android {
         applicationId "io.github.marcelo1983daviart.relogiomundial"
         minSdk 24
         targetSdk 35
-        versionCode 5
-        versionName "1.2.3"
+        versionCode 6
+        versionName "1.2.4"
     }
 
     signingConfigs {

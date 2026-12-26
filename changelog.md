@@ -1,3 +1,7 @@
+## 1.2.4 — 2026-12-25
+- Tela do alarme: arrastar para cima desativa, igual ao relógio do celular.
+- Alarme sem dias marcados desliga de vez ao tocar e aparece desligado no aplicativo.
+
 ## 1.2.3 — 2026-12-25
 - Removido o texto explicativo da aba Alarme.
 - Ao tocar, o volume do alarme vai ao máximo (mesmo no silencioso) e volta ao anterior ao parar.

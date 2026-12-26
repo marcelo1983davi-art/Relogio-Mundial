@@ -1,5 +1,5 @@
-/* Relógio Mundial v1.2.3 — Etapa 1 local. Sem conta: favoritos e alarmes ficam no celular. */
-const APP_VERSION="1.2.3";
+/* Relógio Mundial v1.2.4 — Etapa 1 local. Sem conta: favoritos e alarmes ficam no celular. */
+const APP_VERSION="1.2.4";
 const $=s=>document.querySelector(s);
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,3500)}
 
@@ -190,6 +190,18 @@ document.addEventListener("DOMContentLoaded",()=>{
   document.querySelector("#ringtone-name").textContent="Toque: "+(name||"Toque padrão do celular");
   saveAlarms();toast("Toque do alarme salvo.");
  };
+ const syncFromNative=()=>{
+  if(!window.AlarmBridge||!AlarmBridge.nativeAlarms)return;
+  try{
+   const native=JSON.parse(AlarmBridge.nativeAlarms()||"[]");
+   let changed=false;
+   alarms.forEach(a=>{const n=native.find(x=>String(x.id)===String(a.id));
+    if(n&&n.enabled!==a.enabled){a.enabled=n.enabled;changed=true;}});
+   if(changed){localStorage.setItem("relogio-alarms",JSON.stringify(alarms));renderAlarms();}
+  }catch{}
+ };
+ syncFromNative();
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncFromNative();});
  bind();renderAlarmDays();renderAlarms();timerRender();swRender();tickClock();
  setInterval(tickClock,1000);checkVersion();
 });

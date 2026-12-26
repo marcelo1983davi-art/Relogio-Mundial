@@ -45,6 +45,18 @@ object AlarmStore {
         }
         return result
     }
+
+    fun toJson(alarms: List<AlarmItem>): String {
+        val arr = JSONArray()
+        for (a in alarms) {
+            arr.put(JSONObject().apply {
+                put("id", a.id); put("time", a.time); put("label", a.label)
+                put("days", JSONArray(a.days)); put("enabled", a.enabled)
+                put("soundUri", a.soundUri)
+            })
+        }
+        return arr.toString()
+    }
 }
 
 object AlarmScheduler {
