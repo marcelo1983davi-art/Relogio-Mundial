@@ -2,8 +2,8 @@
 set -euo pipefail
 
 # Gera o APK Android nativo (alarme toca com o app fechado) e publica na Release.
-VERSAO_NOME="1.2.2"
-VERSAO_CODE="4"
+VERSAO_NOME="1.2.3"
+VERSAO_CODE="5"
 APK_NOME="relogio-mundial-${VERSAO_NOME}-${VERSAO_CODE}.apk"
 TAG="apk-v${VERSAO_NOME}-${VERSAO_CODE}"
 

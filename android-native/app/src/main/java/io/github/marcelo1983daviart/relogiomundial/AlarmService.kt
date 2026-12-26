@@ -21,6 +21,7 @@ import androidx.core.app.NotificationCompat
 class AlarmService : Service() {
     private var player: MediaPlayer? = null
     private var vibrator: Vibrator? = null
+    private var previousAlarmVolume: Int = -1
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -89,6 +90,15 @@ class AlarmService : Service() {
     private fun startRinging(soundUri: String = "") {
         if (player != null) return
         try {
+            val audio = getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
+            previousAlarmVolume = audio.getStreamVolume(android.media.AudioManager.STREAM_ALARM)
+            audio.setStreamVolume(
+                android.media.AudioManager.STREAM_ALARM,
+                audio.getStreamMaxVolume(android.media.AudioManager.STREAM_ALARM),
+                0
+            )
+        } catch (e: Exception) {}
+        try {
             val uri = (if (soundUri.isNotBlank()) android.net.Uri.parse(soundUri) else null)
                 ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
                 ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
@@ -121,6 +131,13 @@ class AlarmService : Service() {
     }
 
     override fun onDestroy() {
+        if (previousAlarmVolume >= 0) {
+            try {
+                val audio = getSystemService(Context.AUDIO_SERVICE) as android.media.AudioManager
+                audio.setStreamVolume(android.media.AudioManager.STREAM_ALARM, previousAlarmVolume, 0)
+            } catch (e: Exception) {}
+            previousAlarmVolume = -1
+        }
         try { player?.stop() } catch (e: Exception) {}
         player?.release(); player = null
         vibrator?.cancel()

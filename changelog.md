@@ -1,3 +1,7 @@
+## 1.2.3 — 2026-12-25
+- Removido o texto explicativo da aba Alarme.
+- Ao tocar, o volume do alarme vai ao máximo (mesmo no silencioso) e volta ao anterior ao parar.
+
 ## 1.2.2 — 2026-12-25
 - Botão "Toque do alarme" na aba Alarme: escolhe entre os toques do celular no aplicativo Android.
 
