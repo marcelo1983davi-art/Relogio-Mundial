@@ -86,7 +86,7 @@ class AlarmService : Service() {
             .build()
     }
 
-    private fun startRinging(intent?.getStringExtra("soundUri") ?: "") {
+    private fun startRinging(soundUri: String = "") {
         if (player != null) return
         try {
             val uri = (if (soundUri.isNotBlank()) android.net.Uri.parse(soundUri) else null)
