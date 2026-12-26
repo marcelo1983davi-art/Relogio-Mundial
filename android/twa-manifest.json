@@ -1,0 +1,45 @@
+{
+  "packageId": "io.github.marcelo1983daviart.relogiomundial",
+  "host": "marcelo1983davi-art.github.io",
+  "name": "Relógio Mundial",
+  "launcherName": "Relógio",
+  "display": "standalone",
+  "themeColor": "#0B1220",
+  "themeColorDark": "#0B1220",
+  "navigationColor": "#0B1220",
+  "navigationColorDark": "#0B1220",
+  "navigationDividerColor": "#0B1220",
+  "navigationDividerColorDark": "#0B1220",
+  "backgroundColor": "#0B1220",
+  "enableNotifications": false,
+  "startUrl": "/Relogio-Mundial/index.html",
+  "iconUrl": "https://marcelo1983davi-art.github.io/Relogio-Mundial/icons/icon-512.png",
+  "maskableIconUrl": "https://marcelo1983davi-art.github.io/Relogio-Mundial/icons/icon-maskable-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  },
+  "appVersion": "1.1.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://marcelo1983davi-art.github.io/Relogio-Mundial/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://marcelo1983davi-art.github.io/Relogio-Mundial/",
+  "minSdkVersion": 24,
+  "orientation": "portrait",
+  "fingerprints": [
+    {
+      "name": "Relógio Mundial (chave propria, APK direto)",
+      "value": "AA:CD:E9:1A:CE:F3:D6:E2:52:B6:6A:1A:86:FA:89:6D:26:6E:7D:6B:7E:7C:D0:9B:09:85:6A:A1:69:53:F7:F2"
+    }
+  ],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "displayOverride": []
+}
