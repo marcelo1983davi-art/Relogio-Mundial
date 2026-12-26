@@ -39,7 +39,7 @@ class AlarmService : Service() {
         } else {
             startForeground(NOTIF_ID, notification)
         }
-        startRinging()
+        startRinging(intent?.getStringExtra("soundUri") ?: "")
         return START_NOT_STICKY
     }
 
@@ -86,10 +86,11 @@ class AlarmService : Service() {
             .build()
     }
 
-    private fun startRinging() {
+    private fun startRinging(intent?.getStringExtra("soundUri") ?: "") {
         if (player != null) return
         try {
-            val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+            val uri = (if (soundUri.isNotBlank()) android.net.Uri.parse(soundUri) else null)
+                ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
                 ?: RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
             player = MediaPlayer().apply {
                 setAudioAttributes(

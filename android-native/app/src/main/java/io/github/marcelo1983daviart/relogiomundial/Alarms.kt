@@ -9,7 +9,7 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.util.Calendar
 
-data class AlarmItem(val id: Long, val time: String, val label: String, val days: List<Int>, val enabled: Boolean)
+data class AlarmItem(val id: Long, val time: String, val label: String, val days: List<Int>, val enabled: Boolean, val soundUri: String = "")
 
 object AlarmStore {
     private const val PREFS = "relogio-alarms-native"
@@ -35,7 +35,8 @@ object AlarmStore {
                         time = o.optString("time", "07:00"),
                         label = o.optString("label", ""),
                         days = days,
-                        enabled = o.optBoolean("enabled", true)
+                        enabled = o.optBoolean("enabled", true),
+                        soundUri = o.optString("soundUri", "")
                     )
                 )
             }
@@ -109,6 +110,7 @@ object AlarmScheduler {
         val intent = Intent(context, AlarmReceiver::class.java).apply {
             putExtra("label", alarm.label)
             putExtra("alarmId", alarm.id)
+            putExtra("soundUri", alarm.soundUri)
         }
         val flags = (if (create) PendingIntent.FLAG_UPDATE_CURRENT else PendingIntent.FLAG_NO_CREATE) or
             PendingIntent.FLAG_IMMUTABLE

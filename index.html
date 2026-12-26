@@ -1,5 +1,5 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relógio Mundial</title><meta name="theme-color" content="#0b1220"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="stylesheet" href="css/styles.css"><script src="js/app.js" defer></script></head>
-<body><header><h1>🕐 Relógio Mundial</h1><span>v<span data-app-version>1.2.1</span> · <span id="net-status">online</span></span></header>
+<body><header><h1>🕐 Relógio Mundial</h1><span>v<span data-app-version>1.2.2</span> · <span id="net-status">online</span></span></header>
 <main>
 <section class="card" style="text-align:center"><div id="local-clock" style="font-size:56px;font-weight:800">--:--:--</div><p id="local-date" class="muted"></p><p class="muted small" id="local-zone"></p></section>
 <nav class="row" id="tabs">
@@ -36,7 +36,9 @@
 <button id="alarm-cancel-edit" type="button" class="btn" hidden>Cancelar edição</button>
 </form>
 <p class="muted small">No aplicativo Android instalado, o alarme toca mesmo com o aplicativo fechado. No navegador, ele toca com esta página aberta.</p>
-<ul id="alarm-list"></ul></div>
+<ul id="alarm-list"></ul>
+<div style="margin-top:14px"><button id="ringtone-btn" type="button" class="btn">🎵 Toque do alarme</button>
+<p id="ringtone-name" class="muted" style="margin:8px 2px 0">Toque padrão do celular</p></div></div>
 </section>
 
 <section id="tab-timer" hidden>

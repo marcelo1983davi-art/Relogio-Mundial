@@ -1,3 +1,6 @@
+## 1.2.2 — 2026-12-25
+- Botão "Toque do alarme" na aba Alarme: escolhe entre os toques do celular no aplicativo Android.
+
 ## 1.2.1 — 2026-12-25
 - Correção do alarme nativo: serviço em primeiro plano toca som e vibra mesmo com o aplicativo fechado e a tela apagada.
 

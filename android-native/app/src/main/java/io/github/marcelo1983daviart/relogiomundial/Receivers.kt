@@ -18,6 +18,7 @@ class AlarmReceiver : BroadcastReceiver() {
 
         val serviceIntent = Intent(context, AlarmService::class.java).apply {
             putExtra("label", label)
+            putExtra("soundUri", intent.getStringExtra("soundUri") ?: "")
         }
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

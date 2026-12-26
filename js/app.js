@@ -1,5 +1,5 @@
-/* Relógio Mundial v1.2.1 — Etapa 1 local. Sem conta: favoritos e alarmes ficam no celular. */
-const APP_VERSION="1.2.1";
+/* Relógio Mundial v1.2.2 — Etapa 1 local. Sem conta: favoritos e alarmes ficam no celular. */
+const APP_VERSION="1.2.2";
 const $=s=>document.querySelector(s);
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,3500)}
 
@@ -105,7 +105,7 @@ const DAY_NAMES=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
 let alarms=JSON.parse(localStorage.getItem("relogio-alarms")||"[]");
 let editingAlarmId=null,lastRungKey="",snoozeUntil=0,snoozeLabel="";
 const saveAlarms=()=>{localStorage.setItem("relogio-alarms",JSON.stringify(alarms));
- if(window.AlarmBridge&&AlarmBridge.syncAlarms){try{AlarmBridge.syncAlarms(JSON.stringify(alarms))}catch{}}};
+ if(window.AlarmBridge&&AlarmBridge.syncAlarms){try{AlarmBridge.syncAlarms(JSON.stringify(alarms.map(a=>({...a,soundUri:localStorage.getItem("relogio-ringtone-uri")||""}))))}catch{}}};
 function renderAlarmDays(selected=[]){
  $("#alarm-days").innerHTML=DAY_NAMES.map((d,i)=>`<label style="display:inline-block;margin:4px"><input type="checkbox" data-day="${i}" ${selected.includes(i)?"checked":""} style="width:auto"> ${d}</label>`).join("");
 }
@@ -178,6 +178,18 @@ document.addEventListener("DOMContentLoaded",()=>{
  document.querySelector("[data-app-version]").textContent=APP_VERSION;
  $("#net-status").textContent=navigator.onLine?"online":"offline";
  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+ const ringName=localStorage.getItem("relogio-ringtone-name");
+ if(ringName)document.querySelector("#ringtone-name").textContent="Toque: "+ringName;
+ document.querySelector("#ringtone-btn").addEventListener("click",()=>{
+  if(window.AlarmBridge&&AlarmBridge.pickRingtone){AlarmBridge.pickRingtone();}
+  else toast("A escolha de toque funciona no aplicativo Android instalado.");
+ });
+ window.__ringtonePicked=(uri,name)=>{
+  if(uri){localStorage.setItem("relogio-ringtone-uri",uri);localStorage.setItem("relogio-ringtone-name",name||"Toque escolhido");}
+  else{localStorage.removeItem("relogio-ringtone-uri");localStorage.setItem("relogio-ringtone-name","Toque padrão do celular");}
+  document.querySelector("#ringtone-name").textContent="Toque: "+(name||"Toque padrão do celular");
+  saveAlarms();toast("Toque do alarme salvo.");
+ };
  bind();renderAlarmDays();renderAlarms();timerRender();swRender();tickClock();
  setInterval(tickClock,1000);checkVersion();
 });

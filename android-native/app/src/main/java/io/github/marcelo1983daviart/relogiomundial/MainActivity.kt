@@ -28,6 +28,19 @@ class MainActivity : Activity() {
 
         @JavascriptInterface
         fun isNative(): Boolean = true
+
+        @JavascriptInterface
+        fun pickRingtone() {
+            runOnUiThread {
+                val intent = Intent(android.media.RingtoneManager.ACTION_RINGTONE_PICKER).apply {
+                    putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TYPE, android.media.RingtoneManager.TYPE_ALARM)
+                    putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TITLE, "Toque do alarme")
+                    putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true)
+                    putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false)
+                }
+                try { startActivityForResult(intent, 42) } catch (e: Exception) {}
+            }
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -85,6 +98,25 @@ class MainActivity : Activity() {
                     // USE_EXACT_ALARM cobre o caso do relógio.
                 }
             }
+        }
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        if (requestCode == 42 && resultCode == RESULT_OK) {
+            val uri: Uri? = if (Build.VERSION.SDK_INT >= 33) {
+                data?.getParcelableExtra(android.media.RingtoneManager.EXTRA_RINGTONE_PICKED_URI, Uri::class.java)
+            } else {
+                @Suppress("DEPRECATION")
+                data?.getParcelableExtra(android.media.RingtoneManager.EXTRA_RINGTONE_PICKED_URI)
+            }
+            val name = uri?.let {
+                android.media.RingtoneManager.getRingtone(this, it)?.getTitle(this)
+            } ?: ""
+            val jsUri = (uri?.toString() ?: "").replace("'", "")
+            val jsName = name.replace("'", "")
+            webView.evaluateJavascript("window.__ringtonePicked && window.__ringtonePicked('$jsUri','$jsName')", null)
         }
     }
 
