@@ -5,8 +5,8 @@ class T(unittest.TestCase):
   for f in ["index.html","js/app.js","manifest.webmanifest","sw.js","version.json","privacidade.html","icons/icon.svg"]:
    self.assertTrue((base/f).exists(),f)
  def test_version(self):
-  self.assertIn("1.0.1",(base/"version.json").read_text())
-  self.assertIn("1.0.1",(base/"js/app.js").read_text())
+  self.assertIn("1.1.0",(base/"version.json").read_text())
+  self.assertIn("1.1.0",(base/"js/app.js").read_text())
  def test_features(self):
   s=(base/"index.html").read_text()
   for word in ["Mundo","Cronômetro","Alarme","Temporizador","Favoritos"]:

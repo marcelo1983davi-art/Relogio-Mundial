@@ -1,3 +1,6 @@
+## 1.1.0 — 2026-12-25
+- Etapa 3: instalável na tela inicial, ícone próprio e offline.
+
 ## 1.0.1 — 2026-12-25
 - Corrige a tela do alarme aparecendo ao abrir o aplicativo.
 
