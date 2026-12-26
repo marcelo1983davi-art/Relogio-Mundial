@@ -1,5 +1,5 @@
-/* Relógio Mundial v1.2.4 — Etapa 1 local. Sem conta: favoritos e alarmes ficam no celular. */
-const APP_VERSION="1.2.4";
+/* Relógio Mundial v1.2.5 — Etapa 1 local. Sem conta: favoritos e alarmes ficam no celular. */
+const APP_VERSION="1.2.5";
 const $=s=>document.querySelector(s);
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,3500)}
 
@@ -129,6 +129,7 @@ function cancelEditAlarm(){
  $("#alarm-form-title").textContent="Novo alarme";$("#alarm-submit").textContent="Salvar alarme";$("#alarm-cancel-edit").hidden=true;
 }
 function checkAlarms(now){
+ if(window.AlarmBridge)return; // no aplicativo Android quem toca é o alarme nativo
  if(snoozeUntil&&now.getTime()>=snoozeUntil){snoozeUntil=0;showRing(snoozeLabel,now);return;}
  const hhmm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
  for(const a of alarms){

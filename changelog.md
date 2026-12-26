@@ -1,3 +1,6 @@
+## 1.2.5 — 2026-12-25
+- No aplicativo Android, removida a tela de alarme duplicada de dentro da página; quem toca é só o alarme nativo, que desativa arrastando para cima.
+
 ## 1.2.4 — 2026-12-25
 - Tela do alarme: arrastar para cima desativa, igual ao relógio do celular.
 - Alarme sem dias marcados desliga de vez ao tocar e aparece desligado no aplicativo.
