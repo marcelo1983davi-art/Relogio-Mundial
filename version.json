@@ -1,1 +1,1 @@
-{"notes":"No aplicativo Android só toca o alarme nativo, sem tela duplicada.","released_at":"2026-12-25","version":"1.2.5"}
+{"notes":"Alarme apagado não dispara mais: a lista atual é reenviada ao Android ao abrir o app.","released_at":"2027-01-01","version":"1.2.6"}

@@ -10,8 +10,10 @@ class AlarmReceiver : BroadcastReceiver() {
         val label = intent.getStringExtra("label") ?: ""
         val alarmId = intent.getLongExtra("alarmId", -1L)
 
-        // Reagenda a próxima ocorrência dos alarmes com dias da semana.
+        // Alarme que não está mais na lista (apagado) ou desligado não toca.
         val alarm = AlarmStore.load(context).firstOrNull { it.id == alarmId }
+        if (alarmId != -1L && (alarm == null || !alarm.enabled)) return
+        // Reagenda a próxima ocorrência dos alarmes com dias da semana.
         if (alarm != null && alarm.enabled && alarm.days.isNotEmpty()) {
             AlarmScheduler.schedule(context, alarm)
         }

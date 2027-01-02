@@ -63,11 +63,17 @@ object AlarmScheduler {
     fun syncAll(context: Context) {
         val alarms = AlarmStore.load(context)
         val manager = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
-        // Cancela códigos antigos conhecidos (ids viram requestCode por hash).
-        for (alarm in alarms) {
-            val pending = pendingIntent(context, alarm, create = false)
+        // Cancela também ids conhecidos de sincronizações anteriores:
+        // alarme apagado da lista não pode continuar agendado (alarme fantasma).
+        val prefs = context.getSharedPreferences("relogio-alarms-native", Context.MODE_PRIVATE)
+        val known = (prefs.getString("known-ids", "") ?: "")
+            .split(",").mapNotNull { it.toLongOrNull() }
+        for (id in known + alarms.map { it.id }) {
+            val ghost = AlarmItem(id, "00:00", "", emptyList(), false)
+            val pending = pendingIntent(context, ghost, create = false)
             if (pending != null) manager.cancel(pending)
         }
+        prefs.edit().putString("known-ids", alarms.joinToString(",") { it.id.toString() }).apply()
         for (alarm in alarms) {
             if (alarm.enabled) schedule(context, alarm)
         }

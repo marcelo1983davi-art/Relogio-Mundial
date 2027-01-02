@@ -1,5 +1,5 @@
-/* Relógio Mundial v1.2.5 — Etapa 1 local. Sem conta: favoritos e alarmes ficam no celular. */
-const APP_VERSION="1.2.5";
+/* Relógio Mundial v1.2.6 — Etapa 1 local. Sem conta: favoritos e alarmes ficam no celular. */
+const APP_VERSION="1.2.6";
 const $=s=>document.querySelector(s);
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;setTimeout(()=>t.hidden=true,3500)}
 
@@ -201,7 +201,7 @@ document.addEventListener("DOMContentLoaded",()=>{
    if(changed){localStorage.setItem("relogio-alarms",JSON.stringify(alarms));renderAlarms();}
   }catch{}
  };
- syncFromNative();
+ syncFromNative();saveAlarms(); // reenvia a lista atual: apaga alarme fantasma do Android
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncFromNative();});
  bind();renderAlarmDays();renderAlarms();timerRender();swRender();tickClock();
  setInterval(tickClock,1000);checkVersion();

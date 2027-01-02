@@ -1,3 +1,6 @@
+## 1.2.6 — 2027-01-01
+- Correção do alarme fantasma: ao abrir, o app reenvia a lista atual de alarmes ao Android, apagando agendamento de alarme já excluído. No Android, alarme que não está mais na lista não toca.
+
 ## 1.2.5 — 2026-12-25
 - No aplicativo Android, removida a tela de alarme duplicada de dentro da página; quem toca é só o alarme nativo, que desativa arrastando para cima.
 
